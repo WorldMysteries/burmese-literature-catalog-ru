@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог бирманской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap&subset=cyrillic,latin-ext,vietnamese" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 19 писателей · 24 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог бирманской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Бирмы (Мьянмы) от пагайских надписей до современной прозы, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#my-early">Раздел I: Камень, хроника и ранняя поэма</a>
+        <a href="#my-konbaung">Раздел II: Хроники и придворная драма Конбаунга</a>
+        <a href="#my-novel">Раздел III: Рождение романа и национальное слово</a>
+        <a href="#my-khitsan">Раздел IV: «Кхит сан» и литература 1930-х</a>
+        <a href="#my-postwar">Раздел V: Независимость и послевоенная проза</a>
+        <a href="#my-contemporary">Раздел VI: Цензура, переводы и современная проза</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="my-early">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · XI–XVI века</p>
+          <h2 class="section-title">Камень, хроника и ранняя поэма</h2>
+          <p class="section-desc">Первые памятники бирманской письменности: пагайские надписи, монашеские хроники и поэмы жанра пьо, выросшие из пересказов джатак.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-pagan-anonymous">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Неизвестные авторы эпохи Паган</h3>
+                  <p class="author-role">Составители эпиграфических текстов · <span class="tabular">XI–XIII века</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Мастера и писцы Пагана, оставившие на камне многоязычные надписи, среди которых находятся древнейшие датированные тексты на бирманском языке.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-myazedi-inscription">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-01.01</span>
+                    <a class="work-link" href="./works/pagan-anonymous-myazedi-inscription.html">Надпись Мьязеди</a>
+                    <span class="work-meta">1112 · Эпиграфический памятник</span>
+                  </div>
+                  <p class="work-summary">Четырёхъязычная надпись (пали, пью, монский и бирманский) на стелах близ Мьинкабы; её бирманский текст — один из древнейших датированных памятников бирманского языка.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-shin-maha-thilawuntha">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Шин Маха Тхилаванта</h3>
+                  <p class="author-role">Монах-учёный и хронист · <span class="tabular">1453–1520</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Монах эпохи Ава, автор сочинений по истории буддизма; считается одним из зачинателей монашеской книжной традиции бирманского языка.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-buddhist-history-chronicle">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-01.02</span>
+                    <a class="work-link" href="./works/shin-maha-thilawuntha-buddhist-history-chronicle.html">Хроника истории буддизма</a>
+                    <span class="work-meta">рубеж XV–XVI вв. · Хроника</span>
+                  </div>
+                  <p class="work-summary">Историческое сочинение монаха-учёного о судьбах буддийского учения; пример ранней бирманской прозы религиозно-исторического жанра.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nawade-first">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Первый Навадэ</h3>
+                  <p class="author-role">Придворный поэт жанра пьо · <span class="tabular">XVI век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Первый мирянин, сочинивший поэму жанра пьо: до него этот жанр был делом монахов.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-manohari-pyo">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-01.03</span>
+                    <a class="work-link" href="./works/nawade-first-manohari-pyo.html">Манохари-пьо</a>
+                    <span class="work-meta">1570-е · Поэма-пьо</span>
+                  </div>
+                  <p class="work-summary">Поэма (Manohari Pyo), основанная на одной из «Паннаса-джатак» — апокрифических рассказах о прежних рождениях Будды; первая известная поэма жанра пьо, написанная мирянином.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="my-konbaung">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · XVIII–XIX века</p>
+          <h2 class="section-title">Хроники и придворная драма Конбаунга</h2>
+          <p class="section-desc">Золотой век бирманской литературы при династии Конбаун: большие королевские хроники и пьесы, в которых джатаки превращаются в народный театр.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-u-kala">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">У Кала</h3>
+                  <p class="author-role">Историк и составитель хроники · <span class="tabular">1678–1738</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Придворный чиновник, посвятивший жизнь составлению национальной хроники; его проза стала образцом для всех последующих бирманских историков.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-maha-yazawin">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-02.01</span>
+                    <a class="work-link" href="./works/u-kala-maha-yazawin.html">Великая королевская хроника</a>
+                    <span class="work-meta">1724 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">Первая обширная светская хроника страны (Maha Yazawin) в ясной и сдержанной прозе; на ней основаны все более поздние своды вплоть до событий 1712 года.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-court-scholars">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Придворные учёные короля Баджидо</h3>
+                  <p class="author-role">Составители официальной хроники · <span class="tabular">1829</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Коллегия учёных, назначенная королём Баджидо для создания нового сводного труда по истории Бирмы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hmannan-yazawin">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-02.02</span>
+                    <a class="work-link" href="./works/court-scholars-hmannan-yazawin.html">Хроника Стеклянного дворца</a>
+                    <span class="work-meta">1829 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">Сводная королевская хроника (Hmannan Yazawin), доводящая историю страны до 1821 года; раздел до 1712 года в основном воспроизводит труд У Кала.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-u-ponnya">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">У Понья</h3>
+                  <p class="author-role">Придворный драматург и поэт · <span class="tabular">1812 – ок. 1867</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Придворный поэт эпохи короля Миндона, которого называют «бирманским Шекспиром»; известен нравоучительными пьесами по мотивам джатак и остроумным слогом.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-paduma">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-02.03</span>
+                    <a class="work-link" href="./works/u-ponnya-paduma.html">Падума</a>
+                    <span class="work-meta">середина XIX в. · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Пьеса на джатаковый сюжет о принце Падуме; пример придворной драмы эпохи Конбаунга с обилием песен и поэтических монологов.</p>
+                </li>
+                <li class="work-item" id="work-wethandaya">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-02.04</span>
+                    <a class="work-link" href="./works/u-ponnya-wethandaya.html">Вэтхандая</a>
+                    <span class="work-meta">середина XIX в. · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Пьеса по мотивам джатаки о принце Вессантаре (Вэтхандая), раздающем всё имущество: нравоучительная драма о щедрости и отказе от привязанностей.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="my-novel">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1900–1930-е годы</p>
+          <h2 class="section-title">Рождение романа и национальное слово</h2>
+          <p class="section-desc">Рубеж XIX–XX веков: первые романы нового типа, колониальная эпоха и литература, формирующая национальное самосознание.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-james-hla-kyaw">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джеймс Хла Чо</h3>
+                  <p class="author-role">Писатель и переводчик-адаптатор · <span class="tabular">рубеж XIX–XX вв.</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Переработал европейский роман на бирманской почве и тем открыл путь прозе нового времени.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-maung-yin-maung-ma-me-ma">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-03.01</span>
+                    <a class="work-link" href="./works/james-hla-kyaw-maung-yin-maung-ma-me-ma.html">Маунг Йин Маунг Ма Ме Ма</a>
+                    <span class="work-meta">1904 · Роман-переработка</span>
+                  </div>
+                  <p class="work-summary">Бирманская переработка части «Графа Монте-Кристо» Александра Дюма (Maung Yin Maung Ma Me Ma); считается первым современным бирманским романом.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-u-lat">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">У Лат</h3>
+                  <p class="author-role">Романист · <span class="tabular">1866–1921</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Считается первым значительным бирманским романистом, соединившим традиционную манеру повествования с интересом к частной жизни героев.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-ruler-golden-land">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-03.02</span>
+                    <a class="work-link" href="./works/u-lat-ruler-golden-land.html">Правитель золотой страны</a>
+                    <span class="work-meta">1914 · Роман</span>
+                  </div>
+                  <p class="work-summary">Любовный роман У Лата; в датской энциклопедической статье назван в числе первых больших бирманских романов нового типа.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-thakin-kodaw-hmaing">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Тхакин Кодо Хмайн</h3>
+                  <p class="author-role">Поэт, драматург, журналист, политик · <span class="tabular">1876–1964</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Самая почитаемая литературная фигура современной Бирмы: поэт-патриот, сатирик и учитель, лауреат Сталинской премии мира (1954) и почётный доктор Гамбургского университета (1960).</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-laygyo-gyi-htika">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-03.03</span>
+                    <a class="work-link" href="./works/thakin-kodaw-hmaing-laygyo-gyi-htika.html">Стихи лэйджо-чжи и тика</a>
+                    <span class="work-meta">1900–1930-е гг. · Поэзия</span>
+                  </div>
+                  <p class="work-summary">Патриотические и сатирические стихи в формах лэйджо-чжи и тика, повлиявшие на всю антиколониальную литературу.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="my-khitsan">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1930–1938 годы</p>
+          <h2 class="section-title">«Кхит сан» и литература 1930-х</h2>
+          <p class="section-desc">Движение «Испытание времени» (Кхит сан) — первое современное литературное движение Бирмы: поиск нового стиля и содержания, короткая фраза и взгляд на повседневность.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-khit-san-authors">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Авторы движения «Кхит сан»</h3>
+                  <p class="author-role">Коллективные сборники · <span class="tabular">1934–1938</span></p>
+                </div>
+                <span class="author-count">3 произв.</span>
+              </header>
+              <p class="author-bio">Среди ведущих участников: Тейппан Маунг Ва, Зоджи, Мин Тху Вун, Нве Со, Маунг Хтин. Тейппан Маунг Ва прославился ясной прозой, а Зоджи и Мин Тху Вун — поэзией о повседневной жизни и природе.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-khit-san-kabya">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-04.01</span>
+                    <a class="work-link" href="./works/khit-san-authors-khit-san-kabya.html">Кхит сан: Эксперименты. Стихи</a>
+                    <span class="work-meta">1934 · Поэтический сборник</span>
+                  </div>
+                  <p class="work-summary">Коллективный сборник (Khit-San Kabya-mya), ставший образцом нового поэтического стиля.</p>
+                </li>
+                <li class="work-item" id="work-khit-san-stories-1">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-04.02</span>
+                    <a class="work-link" href="./works/khit-san-authors-khit-san-stories-1.html">Кхит сан: Эксперименты. Рассказы, том 1</a>
+                    <span class="work-meta">1934 · Сборник рассказов</span>
+                  </div>
+                  <p class="work-summary">Сборник рассказов (Khit-San Ponbyin-mya, т. 1), представлявший новую короткую прозу.</p>
+                </li>
+                <li class="work-item" id="work-khit-san-stories-2">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-04.03</span>
+                    <a class="work-link" href="./works/khit-san-authors-khit-san-stories-2.html">Кхит сан: Эксперименты. Рассказы, том 2</a>
+                    <span class="work-meta">1938 · Сборник рассказов</span>
+                  </div>
+                  <p class="work-summary">Второй том сборника рассказов (Khit-San Ponbyin-mya, т. 2), закрепивший стиль движения.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-zawgyi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Зоджи</h3>
+                  <p class="author-role">Поэт, прозаик и библиотекарь · <span class="tabular">1907–1990</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Настоящее имя — Тейн Хан. Один из лидеров «Кхит сан», учился в Рангунском университете и Тринити-колледже в Дублине.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-his-spouse">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-04.04</span>
+                    <a class="work-link" href="./works/zawgyi-his-spouse.html">Его супруга</a>
+                    <span class="work-meta">1937 · Рассказ</span>
+                  </div>
+                  <p class="work-summary">Короткий рассказ Зоджи (His Spouse), опубликованный в разгар движения «Кхит сан».</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-thein-pe-myint">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Тейн Пе Мьинт</h3>
+                  <p class="author-role">Писатель, журналист и политик · <span class="tabular">1914–1978</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Участник студенческого движения, ставший писателем в 1937 году; после выхода первой книги получил прозвище «Современный монах».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-tet-hpongyi">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-04.05</span>
+                    <a class="work-link" href="./works/thein-pe-myint-tet-hpongyi.html">Современный монах</a>
+                    <span class="work-meta">1937 · Роман</span>
+                  </div>
+                  <p class="work-summary">Остросоциальная книга (Tet Hpongyi), вызвавшая гнев Ассоциации молодых монахов; поддержана рядом писателей, среди них Зоджи.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="my-postwar">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1945–1962 годы</p>
+          <h2 class="section-title">Независимость и послевоенная проза</h2>
+          <p class="section-desc">Литература эпохи борьбы за независимость и первых лет республики: семейные романы, тюремная проза и публицистика.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-ma-ma-lay">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джорнал Чо Ма Ма Лей</h3>
+                  <p class="author-role">Романистка, журналистка и издательница · <span class="tabular">1917–1982</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Одна из величайших бирманских писательниц XX века; рассказы и романы известны достоверным портретом современного бирманского общества. Дважды удостаивалась национальной литературной премии.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-thu-lo-lu">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-05.01</span>
+                    <a class="work-link" href="./works/ma-ma-lay-thu-lo-lu.html">Такой, как он</a>
+                    <span class="work-meta">1947 · Роман-биография</span>
+                  </div>
+                  <p class="work-summary">Книга (Thu Lo Lu) о покойном муже писательницы, редакторе Чит Маунге, и об их совместной жизни; Дагон Тая считал её вершиной успеха автора.</p>
+                </li>
+                <li class="work-item" id="work-mone-ywe-mahu">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-05.02</span>
+                    <a class="work-link" href="./works/ma-ma-lay-mone-ywe-mahu.html">Не из ненависти</a>
+                    <span class="work-meta">1955 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман (Mone Ywa Mahu; англ. Not Out of Hate), отмеченный национальной литературной премией 1955 года; одна из самых известных бирманских книг XX века.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ludu-u-hla">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Луду У Хла</h3>
+                  <p class="author-role">Журналист, издатель и писатель · <span class="tabular">ум. 1982</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Основатель мандалайской газеты «Луду» («Народ»), которую вёл вместе с женой, Луду Дав Амар.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-htaung-hnint-lutha">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-05.03</span>
+                    <a class="work-link" href="./works/ludu-u-hla-htaung-hnint-lutha.html">Тюрьма и человек</a>
+                    <span class="work-meta">до 1957 · Документальная проза</span>
+                  </div>
+                  <p class="work-summary">Книга (Htaung hnint lutha), отмеченная премией Сарпей Бейкман 1957 года; осмысление опыта заключения и человеческого достоинства.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-khin-hnin-yu">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Хин Хнин Ю</h3>
+                  <p class="author-role">Писательница · <span class="tabular">XX век</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Лауреат национальной литературной премии; автор романов и рассказов о женской судьбе и повседневности.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-hmwe">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-05.04</span>
+                    <a class="work-link" href="./works/khin-hnin-yu-hmwe.html">Хмве</a>
+                    <span class="work-meta">1959 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман (Hmwe), за который автор в 1961 году получила национальную литературную премию.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-dagon-taya">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Дагон Тая</h3>
+                  <p class="author-role">Поэт, эссеист и общественный деятель · <span class="tabular">1919–2013</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Настоящее имя — Хте Мьин. Друг героя независимости генерала Аун Сана, участник борьбы за независимость и один из главных литературных деятелей Мьянмы.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-aung-san-untamed">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-05.05</span>
+                    <a class="work-link" href="./works/dagon-taya-aung-san-untamed.html">Аун Сан Неукротимый</a>
+                    <span class="work-meta">до 1947 · Эссе</span>
+                  </div>
+                  <p class="work-summary">Яркое и критичное эссе о личности Аун Сана, написанное до его убийства в 1947 году.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="my-contemporary">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1962 – наши дни</p>
+          <h2 class="section-title">Цензура, переводы и современная проза</h2>
+          <p class="section-desc">Литература эпохи военных режимов и последующих десятилетий: массовые переводы мировой классики, этнографические очерки и романы, годами лежавшие под запретом.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-mya-than-tint">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мья Тан Тинт</h3>
+                  <p class="author-role">Романист и переводчик · <span class="tabular">1929–1998</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Пятикратный лауреат национальной литературной премии; познакомил бирманских читателей с мировой классикой, включая «Войну и мир».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-across-mountain-of-swords">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-06.01</span>
+                    <a class="work-link" href="./works/mya-than-tint-across-mountain-of-swords.html">Через гору мечей и море огня</a>
+                    <span class="work-meta">1973 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман (Dataung Ko Kyaw Ywei, Mee Pinle Ko Hpyat Myi) — одно из известных произведений автора.</p>
+                </li>
+                <li class="work-item" id="work-gone-with-the-wind-translation">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-06.02</span>
+                    <a class="work-link" href="./works/mya-than-tint-gone-with-the-wind-translation.html">Унесённые ветром (бирманский перевод)</a>
+                    <span class="work-meta">1978 · Перевод</span>
+                  </div>
+                  <p class="work-summary">Перевод романа Маргарет Митчелл, отмеченный национальной литературной премией 1978 года.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-ludu-daw-amar">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Луду Дав Амар</h3>
+                  <p class="author-role">Писательница, издательница, диссидентка · <span class="tabular">1915–2008</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Мандалайская писательница и журналистка, соредактор газеты «Луду»; писала биографии, путевые заметки и труды по традиционной культуре.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-pyithu-chit-thaw">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-06.03</span>
+                    <a class="work-link" href="./works/ludu-daw-amar-pyithu-chit-thaw.html">Артисты, которых любил народ</a>
+                    <span class="work-meta">1964 · Очерки о культуре</span>
+                  </div>
+                  <p class="work-summary">Книга (Pyithu chit thaw anupyinnya themya), получившая премию Сарпей Бейкман 1964 года; очерки о бирманских мастерах искусства.</p>
+                </li>
+              </ul>
+            </article>
+
+            <article class="author-card" id="author-nu-nu-yi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Ну Ну Йи</h3>
+                  <p class="author-role">Прозаик · <span class="tabular">род. 1957</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Родилась в Инве близ Мандалая; изображает жизнь простых бирманцев и сталкивается с цензурой.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-smile-as-they-bow">
+                  <div class="work-row">
+                    <span class="work-code">МЬ-06.04</span>
+                    <a class="work-link" href="./works/nu-nu-yi-smile-as-they-bow.html">Улыбки в поклоне</a>
+                    <span class="work-meta">1994 · Роман</span>
+                  </div>
+                  <p class="work-summary">Роман (англ. Smile As They Bow), на двенадцать лет задержанный цензурой; в 2007 году номинирован на премию Man Asian.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание бирманской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
